@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shyam Food Caterers – Premium catering for weddings, corporate events, birthday parties, religious functions and outdoor events across India. Authentic flavours, unforgettable experiences.">
+<meta name="keywords" content="catering, wedding catering, corporate catering, Indian food, North Indian, South Indian, birthday party, outdoor catering, Shyam Food Caterers">
+<title>Shyam Food Caterers | Delicious Food, Memorable Events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ─────────────────────────────────────────── */
+  :root {
+    --crimson:   #B5121B;
+    --crimson-d: #8A0D14;
+    --gold:      #C9973B;
+    --gold-l:    #E8C060;
+    --gold-pale: #F9F0DC;
+    --ink:       #1A1008;
+    --ash:       #5A4A3A;
+    --white:     #FFFDF8;
+    --bg:        #FFFDF8;
+    --card:      #FFF8EE;
+    --border:    #E8D9B8;
+
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body:    'DM Sans', system-ui, sans-serif;
+    --ff-accent:  'Caveat', cursive;
+
+    --ease: cubic-bezier(.25,.8,.25,1);
+    --shadow-sm: 0 2px 12px rgba(26,16,8,.08);
+    --shadow-md: 0 8px 32px rgba(26,16,8,.13);
+    --shadow-lg: 0 20px 60px rgba(26,16,8,.18);
+  }
+
+  /* ── RESET ──────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--ff-body); background: var(--bg); color: var(--ink); line-height: 1.65; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  button, input, textarea, select { font-family: inherit; }
+
+  /* ── UTILITY ─────────────────────────────────────────── */
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .section-label {
+    font-family: var(--ff-accent); font-size: 1.35rem; color: var(--gold);
+    display: block; margin-bottom: 8px; letter-spacing: .02em;
+  }
+  .section-title {
+    font-family: var(--ff-display); font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 700; color: var(--ink); line-height: 1.2;
+  }
+  .section-title span { color: var(--crimson); }
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--crimson), var(--gold));
+    border-radius: 2px; margin: 18px 0 28px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 32px; border-radius: 4px; font-weight: 600;
+    font-size: .95rem; letter-spacing: .04em; cursor: pointer;
+    transition: all .25s var(--ease); border: 2px solid transparent;
+  }
+  .btn-primary {
+    background: var(--crimson); color: var(--white); border-color: var(--crimson);
+  }
+  .btn-primary:hover { background: var(--crimson-d); border-color: var(--crimson-d); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .btn-outline {
+    background: transparent; color: var(--white); border-color: var(--white);
+  }
+  .btn-outline:hover { background: var(--white); color: var(--crimson); transform: translateY(-2px); }
+  .btn-gold { background: var(--gold); color: var(--white); border-color: var(--gold); }
+  .btn-gold:hover { background: #a07720; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── NAV ─────────────────────────────────────────────── */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    transition: background .35s, box-shadow .35s;
+  }
+  #navbar.scrolled { background: rgba(255,253,248,.97); box-shadow: var(--shadow-sm); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .logo-mark {
+    width: 44px; height: 44px; background: var(--crimson);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: var(--ff-display); font-weight: 900; font-size: 1.2rem; color: var(--white);
+    flex-shrink: 0;
+  }
+  .logo-text { font-family: var(--ff-display); font-weight: 700; font-size: 1.15rem; line-height: 1.2; }
+  .logo-text small { display: block; font-size: .7rem; font-family: var(--ff-body); font-weight: 400; color: var(--ash); letter-spacing: .12em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { font-size: .88rem; font-weight: 500; letter-spacing: .05em; color: var(--white); transition: color .2s; }
+  #navbar.scrolled .nav-links a { color: var(--ash); }
+  .nav-links a:hover { color: var(--gold-l); }
+  #navbar.scrolled .nav-links a:hover { color: var(--crimson); }
+  .nav-cta { display: flex; gap: 10px; align-items: center; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 26px; height: 2px; background: var(--white); border-radius: 2px; transition: all .3s; }
+  #navbar.scrolled .hamburger span { background: var(--ink); }
+  .mobile-menu {
+    display: none; position: fixed; inset: 72px 0 0;
+    background: var(--white); z-index: 999;
+    flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: var(--ff-display); font-size: 1.5rem; font-weight: 600; color: var(--ink); }
+  .mobile-menu a:hover { color: var(--crimson); }
+
+  /* ── HERO ─────────────────────────────────────────────── */
+  #hero {
+    position: relative; min-height: 100vh; display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1555244162-803834f70033?w=1600&q=80') center/cover no-repeat;
+  }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(125deg, rgba(26,16,8,.82) 0%, rgba(181,18,27,.45) 60%, rgba(201,151,59,.2) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 1; max-width: 760px; padding-top: 90px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(201,151,59,.2); border: 1px solid rgba(201,151,59,.4);
+    border-radius: 100px; padding: 6px 18px; margin-bottom: 28px;
+    font-size: .82rem; font-weight: 600; color: var(--gold-l); letter-spacing: .1em; text-transform: uppercase;
+  }
+  .hero-eyebrow::before { content: '★'; font-size: .7rem; }
+  .hero-title {
+    font-family: var(--ff-display); font-size: clamp(2.8rem, 7vw, 5.2rem);
+    font-weight: 900; color: var(--white); line-height: 1.08; margin-bottom: 12px;
+  }
+  .hero-title em { font-style: normal; color: var(--gold-l); }
+  .hero-tagline {
+    font-family: var(--ff-accent); font-size: clamp(1.4rem, 3vw, 2rem);
+    color: rgba(255,253,248,.75); margin-bottom: 24px;
+  }
+  .hero-desc { font-size: 1.05rem; color: rgba(255,253,248,.7); max-width: 540px; margin-bottom: 40px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-stats {
+    position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 0; z-index: 1;
+    background: rgba(255,253,248,.1); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,253,248,.15); border-radius: 8px; overflow: hidden;
+  }
+  .stat-item {
+    padding: 18px 36px; text-align: center; border-right: 1px solid rgba(255,253,248,.15);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: var(--ff-display); font-size: 1.9rem; font-weight: 700; color: var(--gold-l); }
+  .stat-lbl { font-size: .78rem; color: rgba(255,253,248,.6); letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; }
+  .scroll-indicator {
+    position: absolute; bottom: 120px; right: 40px; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .scroll-line { width: 1px; height: 60px; background: linear-gradient(to bottom, transparent, var(--gold-l)); animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:.3;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.2)} }
+  .scroll-txt { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,253,248,.5); writing-mode: vertical-rl; }
+
+  /* ── ABOUT ─────────────────────────────────────────────── */
+  #about { padding: 96px 0; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .about-images { position: relative; }
+  .about-img-main {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px;
+    box-shadow: var(--shadow-lg);
+  }
+  .about-img-accent {
+    position: absolute; bottom: -28px; right: -28px;
+    width: 46%; aspect-ratio: 1; object-fit: cover; border-radius: 6px;
+    border: 5px solid var(--white); box-shadow: var(--shadow-md);
+  }
+  .about-badge {
+    position: absolute; top: 20px; left: -20px;
+    background: var(--crimson); color: var(--white); border-radius: 6px;
+    padding: 14px 20px; text-align: center; box-shadow: var(--shadow-md);
+  }
+  .about-badge-num { font-family: var(--ff-display); font-size: 2rem; font-weight: 700; line-height: 1; }
+  .about-badge-txt { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+  .about-text { padding-left: 12px; }
+  .about-text p { color: var(--ash); margin-bottom: 16px; }
+  .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0; }
+  .highlight-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 16px;
+  }
+  .highlight-icon { font-size: 1.6rem; flex-shrink: 0; }
+  .highlight-item h4 { font-size: .9rem; font-weight: 600; margin-bottom: 3px; }
+  .highlight-item p { font-size: .8rem; color: var(--ash); margin: 0; }
+
+  /* ── SERVICES ──────────────────────────────────────────── */
+  #services { padding: 96px 0; background: var(--card); }
+  .services-header { text-align: center; margin-bottom: 56px; }
+  .services-header .divider { margin: 18px auto 0; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .service-card {
+    position: relative; overflow: hidden; border-radius: 8px;
+    aspect-ratio: 4/3; cursor: pointer;
+  }
+  .service-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .5s var(--ease);
+  }
+  .service-card:hover img { transform: scale(1.07); }
+  .service-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,16,8,.85) 40%, transparent 100%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 24px;
+    transition: background .3s;
+  }
+  .service-card:hover .service-overlay { background: linear-gradient(to top, rgba(181,18,27,.85) 40%, transparent 100%); }
+  .service-tag { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-l); margin-bottom: 6px; }
+  .service-name { font-family: var(--ff-display); font-size: 1.35rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .service-desc { font-size: .82rem; color: rgba(255,253,248,.7); line-height: 1.55; max-height: 0; overflow: hidden; transition: max-height .4s var(--ease); }
+  .service-card:hover .service-desc { max-height: 80px; }
+  .service-card:nth-child(1) { grid-column: span 2; }
+
+  /* ── MENU ──────────────────────────────────────────────── */
+  #menu { padding: 96px 0; }
+  .menu-header { margin-bottom: 48px; }
+  .menu-tabs { display: flex; gap: 0; flex-wrap: wrap; margin-bottom: 40px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: inline-flex; }
+  .menu-tab {
+    padding: 11px 24px; font-size: .88rem; font-weight: 600; cursor: pointer;
+    transition: all .2s; border: none; background: transparent; color: var(--ash);
+    letter-spacing: .04em;
+  }
+  .menu-tab.active, .menu-tab:hover { background: var(--crimson); color: var(--white); }
+  .menu-panel { display: none; }
+  .menu-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .menu-item {
+    display: flex; gap: 14px; align-items: center;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px; transition: box-shadow .2s, transform .2s;
+  }
+  .menu-item:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .menu-item-icon { font-size: 2rem; flex-shrink: 0; }
+  .menu-item h4 { font-size: .95rem; font-weight: 600; margin-bottom: 4px; }
+  .menu-item p { font-size: .78rem; color: var(--ash); }
+  .menu-badge { font-size: .68rem; background: var(--gold-pale); color: var(--gold); border: 1px solid var(--gold-l); border-radius: 100px; padding: 2px 8px; margin-top: 5px; display: inline-block; font-weight: 600; }
+
+  /* ── GALLERY ───────────────────────────────────────────── */
+  #gallery { padding: 96px 0; background: var(--ink); }
+  #gallery .section-title { color: var(--white); }
+  .gallery-header { margin-bottom: 44px; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 220px 220px;
+    gap: 12px;
+  }
+  .gallery-item { overflow: hidden; border-radius: 6px; cursor: zoom-in; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s var(--ease); filter: brightness(.9); }
+  .gallery-item:hover img { transform: scale(1.06); filter: brightness(1); }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-item:nth-child(4) { grid-row: span 2; }
+
+  /* ── TESTIMONIALS ──────────────────────────────────────── */
+  #testimonials { padding: 96px 0; }
+  .testimonials-header { text-align: center; margin-bottom: 52px; }
+  .testimonials-header .divider { margin: 18px auto 0; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .testi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 32px 28px; position: relative;
+  }
+  .testi-card::before {
+    content: '"'; font-family: var(--ff-display); font-size: 6rem; line-height: .7;
+    color: var(--gold-pale); position: absolute; top: 20px; right: 24px; font-weight: 900;
+  }
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-text { font-size: .92rem; color: var(--ash); line-height: 1.7; margin-bottom: 24px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 46px; height: 46px; border-radius: 50%; background: var(--crimson);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--ff-display); font-weight: 700; font-size: 1.1rem; color: var(--white);
+    flex-shrink: 0;
+  }
+  .testi-info h5 { font-weight: 600; font-size: .92rem; }
+  .testi-info span { font-size: .78rem; color: var(--ash); }
+  .testi-event {
+    margin-top: 16px; font-size: .75rem; font-weight: 600;
+    color: var(--crimson); text-transform: uppercase; letter-spacing: .08em;
+  }
+
+  /* ── PRICING ───────────────────────────────────────────── */
+  #pricing { padding: 96px 0; background: linear-gradient(135deg, var(--crimson-d) 0%, #6B0A10 100%); }
+  #pricing .section-title { color: var(--white); }
+  #pricing .section-label { color: var(--gold-l); }
+  .pricing-header { text-align: center; margin-bottom: 52px; }
+  .pricing-header .divider { margin: 18px auto 0; background: linear-gradient(90deg, var(--gold-l), var(--gold)); }
+  .pricing-desc { color: rgba(255,253,248,.65); margin-top: 14px; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .price-card {
+    background: rgba(255,253,248,.07); border: 1px solid rgba(255,253,248,.15);
+    border-radius: 10px; padding: 36px 28px; text-align: center;
+    transition: transform .3s, box-shadow .3s, background .3s;
+    position: relative; overflow: hidden;
+  }
+  .price-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  .price-card.featured {
+    background: var(--white); border-color: var(--gold);
+    box-shadow: 0 0 0 2px var(--gold), var(--shadow-lg);
+  }
+  .price-card.featured .price-name { color: var(--crimson); }
+  .price-card.featured .price-amount { color: var(--crimson); }
+  .price-card.featured .price-feature { color: var(--ash); }
+  .featured-ribbon {
+    position: absolute; top: 16px; right: -30px;
+    background: var(--gold); color: var(--white); font-size: .7rem;
+    font-weight: 700; padding: 4px 40px; transform: rotate(35deg);
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .price-icon { font-size: 2.4rem; margin-bottom: 14px; }
+  .price-name { font-family: var(--ff-display); font-size: 1.25rem; font-weight: 700; color: rgba(255,253,248,.9); margin-bottom: 6px; }
+  .price-guests { font-size: .8rem; color: rgba(255,253,248,.5); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 24px; }
+  .price-card.featured .price-guests { color: var(--ash); }
+  .price-amount { font-family: var(--ff-display); font-size: 2.6rem; font-weight: 900; color: var(--gold-l); line-height: 1; }
+  .price-amount sub { font-size: 1rem; vertical-align: middle; }
+  .price-amount span { font-size: .9rem; font-weight: 400; opacity: .7; }
+  .price-divider { height: 1px; background: rgba(255,253,248,.12); margin: 24px 0; }
+  .price-card.featured .price-divider { background: var(--border); }
+  .price-feature { font-size: .85rem; color: rgba(255,253,248,.7); padding: 6px 0; display: flex; align-items: center; gap: 8px; text-align: left; }
+  .price-feature::before { content: '✓'; color: var(--gold-l); font-weight: 700; flex-shrink: 0; }
+  .price-card.featured .price-feature::before { color: var(--crimson); }
+  .price-btn { margin-top: 28px; width: 100%; justify-content: center; }
+
+  /* ── CONTACT ───────────────────────────────────────────── */
+  #contact { padding: 96px 0; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; }
+  .contact-info h3 { font-family: var(--ff-display); font-size: 1.8rem; font-weight: 700; margin-bottom: 16px; }
+  .contact-info p { color: var(--ash); margin-bottom: 32px; }
+  .contact-details { display: flex; flex-direction: column; gap: 20px; margin-bottom: 36px; }
+  .contact-item { display: flex; gap: 14px; align-items: flex-start; }
+  .contact-icon {
+    width: 44px; height: 44px; background: var(--gold-pale);
+    border: 1px solid var(--border); border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .contact-item h5 { font-weight: 600; font-size: .9rem; margin-bottom: 3px; }
+  .contact-item p, .contact-item a { font-size: .88rem; color: var(--ash); }
+  .contact-item a:hover { color: var(--crimson); }
+  .whatsapp-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: var(--white); border-radius: 6px;
+    padding: 14px 28px; font-weight: 700; font-size: .95rem;
+    transition: all .25s; box-shadow: 0 4px 20px rgba(37,211,102,.3);
+  }
+  .whatsapp-btn:hover { background: #1daa57; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,.4); }
+  .contact-form { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 40px 36px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { font-size: .82rem; font-weight: 600; color: var(--ash); margin-bottom: 6px; display: block; letter-spacing: .03em; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 6px;
+    background: var(--white); font-size: .9rem; color: var(--ink);
+    transition: border-color .2s, box-shadow .2s; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(181,18,27,.08);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit { width: 100%; justify-content: center; font-size: 1rem; padding: 15px; }
+  .form-note { font-size: .75rem; color: var(--ash); text-align: center; margin-top: 12px; }
+  #form-success { display: none; text-align: center; padding: 24px; background: #e8f5e9; border-radius: 8px; color: #2e7d32; font-weight: 600; margin-top: 16px; }
+
+  /* ── FOOTER ─────────────────────────────────────────────── */
+  footer { background: var(--ink); color: rgba(255,253,248,.65); padding: 64px 0 28px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand .logo-mark { margin-bottom: 16px; }
+  .footer-brand p { font-size: .88rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { color: var(--white); font-weight: 600; font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 18px; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { font-size: .85rem; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--gold-l); }
+  .footer-bottom { border-top: 1px solid rgba(255,253,248,.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { font-size: .8rem; }
+  .footer-social { display: flex; gap: 12px; }
+  .social-icon {
+    width: 36px; height: 36px; border-radius: 6px;
+    background: rgba(255,253,248,.07); display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; transition: background .2s;
+  }
+  .social-icon:hover { background: var(--crimson); }
+
+  /* ── FLOATING WHATSAPP ──────────────────────────────────── */
+  .float-wa {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 58px; height: 58px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 28px rgba(37,211,102,.45);
+    font-size: 1.7rem; transition: transform .25s, box-shadow .25s;
+    animation: pulse-wa 3s ease-in-out infinite;
+  }
+  .float-wa:hover { transform: scale(1.1); box-shadow: 0 10px 36px rgba(37,211,102,.55); }
+  @keyframes pulse-wa { 0%,100%{box-shadow:0 6px 28px rgba(37,211,102,.45)} 50%{box-shadow:0 6px 40px rgba(37,211,102,.7),0 0 0 12px rgba(37,211,102,.08)} }
+
+  /* ── RESPONSIVE ──────────────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-images { max-width: 540px; margin-bottom: 60px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .service-card:nth-child(1) { grid-column: span 2; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { position: static; transform: none; margin-top: 48px; flex-wrap: wrap; border-radius: 8px; }
+    .stat-item { padding: 14px 20px; }
+    .scroll-indicator { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card:nth-child(1) { grid-column: span 1; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+    .gallery-item:nth-child(4) { grid-row: span 1; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-form { padding: 28px 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .about-img-accent { right: 0; bottom: -20px; }
+  }
+  @media (max-width: 480px) {
+    .hero-title { font-size: 2.4rem; }
+    .hero-actions { flex-direction: column; }
+    .menu-tabs { width: 100%; flex-direction: column; }
+    .menu-tab { text-align: center; border-bottom: 1px solid var(--border); }
+    .menu-tab:last-child { border-bottom: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-mark">S</div>
+      <div class="logo-text">
+        Shyam Food Caterers
+        <small>Est. 2005 · Premium Catering</small>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#pricing">Packages</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary" style="padding:10px 22px;font-size:.85rem;">Get a Quote</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#pricing" onclick="toggleMenu()">Packages</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#contact" class="btn btn-primary" onclick="toggleMenu()">Get a Quote</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Trusted by 5,000+ Happy Families</div>
+      <h1 class="hero-title">
+        Delicious Food,<br><em>Memorable</em> Events
+      </h1>
+      <p class="hero-tagline">Where every meal tells a story</p>
+      <p class="hero-desc">From lavish weddings to intimate gatherings — we bring authentic Indian flavours, impeccable service, and unforgettable experiences to every occasion.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book Your Event</a>
+        <a href="#services" class="btn btn-outline">Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">19+</div><div class="stat-lbl">Years of Experience</div></div>
+      <div class="stat-item"><div class="stat-num">5K+</div><div class="stat-lbl">Events Catered</div></div>
+      <div class="stat-item"><div class="stat-num">200+</div><div class="stat-lbl">Menu Items</div></div>
+      <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-lbl">Average Rating</div></div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span class="scroll-txt">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-images reveal">
+        <img class="about-img-main" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Our kitchen team preparing food">
+        <img class="about-img-accent" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=80" alt="Beautifully plated dish">
+        <div class="about-badge"><div class="about-badge-num">19+</div><div class="about-badge-txt">Years of<br>Excellence</div></div>
+      </div>
+      <div class="about-text reveal">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">Crafting Culinary <span>Memories</span> Since 2005</h2>
+        <div class="divider"></div>
+        <p>Shyam Food Caterers was born from a simple belief: great food is the heart of every celebration. Founded in 2005 by the Sharma family, we started as a small home kitchen and grew into one of the region's most trusted catering services.</p>
+        <p>Today, our team of 50+ experienced chefs and service professionals bring the same love, passion, and authenticity to every plate — whether we're serving 50 guests or 5,000.</p>
+        <div class="about-highlights">
+          <div class="highlight-item"><span class="highlight-icon">👨‍🍳</span><div><h4>Expert Chefs</h4><p>Trained in traditional & modern cuisines</p></div></div>
+          <div class="highlight-item"><span class="highlight-icon">🌿</span><div><h4>Fresh Ingredients</h4><p>Sourced daily from local farms</p></div></div>
+          <div class="highlight-item"><span class="highlight-icon">🏆</span><div><h4>Award Winning</h4><p>Best Caterer Award 2022 & 2024</p></div></div>
+          <div class="highlight-item"><span class="highlight-icon">⏱️</span><div><h4>Always On Time</h4><p>Punctual setup, stress-free events</p></div></div>
+        </div>
+        <a href="#contact" class="btn btn-primary">Talk to Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Catering for <span>Every Occasion</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=900&q=80" alt="Wedding catering">
+        <div class="service-overlay">
+          <div class="service-tag">Our Signature</div>
+          <h3 class="service-name">Wedding Catering</h3>
+          <p class="service-desc">Grand wedding feasts with live counters, multi-cuisine buffets, and flawless presentation. We make your special day truly unforgettable.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&q=80" alt="Corporate catering">
+        <div class="service-overlay">
+          <div class="service-tag">Professional</div>
+          <h3 class="service-name">Corporate Events</h3>
+          <p class="service-desc">Impress clients and energise teams with premium office lunches, conference catering, and corporate dinners.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80" alt="Birthday party catering">
+        <div class="service-overlay">
+          <div class="service-tag">Celebrations</div>
+          <h3 class="service-name">Birthday Parties</h3>
+          <p class="service-desc">Fun, vibrant, and delicious — from kids' parties to milestone celebrations, we handle the food so you enjoy the moment.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?w=600&q=80" alt="Religious function catering">
+        <div class="service-overlay">
+          <div class="service-tag">Sacred Occasions</div>
+          <h3 class="service-name">Religious Functions</h3>
+          <p class="service-desc">Sattvic and traditional menus for puja, havan, Griha Pravesh, and all religious ceremonies with purity and devotion.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1533777324565-a040eb52facd?w=600&q=80" alt="Outdoor catering">
+        <div class="service-overlay">
+          <div class="service-tag">Al Fresco</div>
+          <h3 class="service-name">Outdoor Catering</h3>
+          <p class="service-desc">Full outdoor setup with tents, live stalls, BBQ grills, and premium service for garden parties, picnics, and outdoor events.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-header reveal">
+      <span class="section-label">Our Cuisine</span>
+      <h2 class="section-title">Explore Our <span>Menu</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="reveal">
+      <div class="menu-tabs" id="menuTabs">
+        <button class="menu-tab active" onclick="switchTab('north-indian')">🍛 North Indian</button>
+        <button class="menu-tab" onclick="switchTab('south-indian')">🥥 South Indian</button>
+        <button class="menu-tab" onclick="switchTab('chinese')">🥢 Chinese</button>
+        <button class="menu-tab" onclick="switchTab('snacks')">🥙 Snacks</button>
+        <button class="menu-tab" onclick="switchTab('desserts')">🍮 Desserts</button>
+        <button class="menu-tab" onclick="switchTab('beverages')">🥤 Beverages</button>
+      </div>
+      <div id="north-indian" class="menu-panel active">
+        <div class="menu-item"><span class="menu-item-icon">🍛</span><div><h4>Butter Chicken</h4><p>Tender chicken in rich tomato-cream sauce</p><span class="menu-badge">Best Seller</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🫕</span><div><h4>Dal Makhani</h4><p>Slow-cooked black lentils with butter & cream</p><span class="menu-badge">Vegetarian</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🍚</span><div><h4>Biryani (Veg / Chicken)</h4><p>Fragrant basmati with whole spices & saffron</p><span class="menu-badge">Crowd Favourite</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🫓</span><div><h4>Tandoori Roti & Naan</h4><p>Stone-fired breads from live tandoor</p></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🥘</span><div><h4>Paneer Tikka Masala</h4><p>Grilled cottage cheese in spiced gravy</p><span class="menu-badge">Vegetarian</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🍖</span><div><h4>Seekh Kebab</h4><p>Minced mutton kebabs with aromatic spices</p></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🥗</span><div><h4>Mixed Raita & Salad Bar</h4><p>Freshly prepared accompaniments</p><span class="menu-badge">Vegetarian</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🍲</span><div><h4>Mutton Rogan Josh</h4><p>Kashmiri-style slow-braised mutton</p></div></div>
+      </div>
+      <div id="south-indian" class="menu-panel">
+        <div class="menu-item"><span class="menu-item-icon">🫓</span><div><h4>Masala Dosa</h4><p>Crispy crepe with spiced potato filling</p><span class="menu-badge">Best Seller</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🥣</span><div><h4>Idli Sambar</h4><p>Steamed rice cakes with tangy lentil stew</p><span class="menu-badge">Vegetarian</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🍚</span><div><h4>Coconut Rice</h4><p>Fragrant rice tempered with coconut & curry leaves</p><span class="menu-badge">Vegetarian</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🥘</span><div><h4>Chettinad Chicken</h4><p>Bold, peppery chicken curry from Tamil Nadu</p></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🫕</span><div><h4>Sambar & Rasam</h4><p>Traditional lentil soups with tamarind</p><span class="menu-badge">Vegetarian</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🥞</span><div><h4>Uttapam</h4><p>Thick rice pancake with vegetable toppings</p><span class="menu-badge">Vegetarian</span></div></div>
+      </div>
+      <div id="chinese" class="menu-panel">
+        <div class="menu-item"><span class="menu-item-icon">🍜</span><div><h4>Veg / Chicken Fried Rice</h4><p>Wok-tossed rice with Asian sauces</p></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🥡</span><div><h4>Hakka Noodles</h4><p>Indo-Chinese stir-fried noodles</p><span class="menu-badge">Best Seller</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🥟</span><div><h4>Momos (Veg / Chicken)</h4><p>Steamed or fried Himalayan dumplings</p></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🍲</span><div><h4>Manchurian</h4><p>Deep-fried balls in spicy Manchurian sauce</p><span class="menu-badge">Vegetarian</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🍱</span><div><h4>Spring Rolls</h4><p>Crispy rolls with mixed vegetable filling</p><span class="menu-badge">Vegetarian</span></div></div>
+      </div>
+      <div id="snacks" class="menu-panel">
+        <div class="menu-item"><span class="menu-item-icon">🥙</span><div><h4>Samosa</h4><p>Golden pastry with spiced potato filling</p><span class="menu-badge">Best Seller</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🧆</span><div><h4>Aloo Tikki Chaat</h4><p>Potato patties with chutneys & yogurt</p><span class="menu-badge">Vegetarian</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🫔</span><div><h4>Pani Puri Counter</h4><p>Live pani puri station — always a crowd favourite</p><span class="menu-badge">Interactive</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🍢</span><div><h4>Paneer Tikka</h4><p>Marinated cottage cheese grilled in tandoor</p><span class="menu-badge">Vegetarian</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🍗</span><div><h4>Chicken Tikka</h4><p>Smoky tandoori marinated chicken pieces</p></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🧁</span><div><h4>Dahi Vada</h4><p>Soft lentil dumplings in cool spiced yogurt</p><span class="menu-badge">Vegetarian</span></div></div>
+      </div>
+      <div id="desserts" class="menu-panel">
+        <div class="menu-item"><span class="menu-item-icon">🍮</span><div><h4>Gulab Jamun</h4><p>Soft milk dumplings soaked in rose syrup</p><span class="menu-badge">Best Seller</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🍨</span><div><h4>Kulfi Falooda</h4><p>Traditional Indian ice cream with vermicelli</p></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🍚</span><div><h4>Kheer</h4><p>Creamy rice pudding with saffron & pistachios</p></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🎂</span><div><h4>Rasmalai</h4><p>Soft paneer discs in saffron-flavoured milk</p><span class="menu-badge">Premium</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🍩</span><div><h4>Jalebi</h4><p>Crispy spirals soaked in sugar syrup — live counter</p><span class="menu-badge">Live Station</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🍫</span><div><h4>Chocolate Fountain</h4><p>Belgian chocolate fountain with fresh fruits</p><span class="menu-badge">Premium</span></div></div>
+      </div>
+      <div id="beverages" class="menu-panel">
+        <div class="menu-item"><span class="menu-item-icon">🥤</span><div><h4>Fresh Lassi Bar</h4><p>Sweet, salted & fruit lassi on tap</p><span class="menu-badge">Best Seller</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🧃</span><div><h4>Fresh Juice Counter</h4><p>Seasonal fruits — orange, mosambi, watermelon</p></div></div>
+        <div class="menu-item"><span class="menu-item-icon">☕</span><div><h4>Tea & Coffee Station</h4><p>Masala chai, filter coffee, cappuccino</p></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🌿</span><div><h4>Thandai</h4><p>Chilled saffron & nut-infused milk drink</p><span class="menu-badge">Traditional</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">🍹</span><div><h4>Mocktail Bar</h4><p>Shirley Temple, Virgin Mojito, Blue Lagoon & more</p><span class="menu-badge">Premium</span></div></div>
+        <div class="menu-item"><span class="menu-item-icon">💧</span><div><h4>Mineral Water & Soft Drinks</h4><p>Assorted branded beverages included</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <span class="section-label" style="color:var(--gold-l)">Our Work</span>
+      <h2 class="section-title">A Glimpse of Our <span style="color:var(--gold-l)">Events</span></h2>
+      <div class="divider" style="background:linear-gradient(90deg,var(--gold-l),var(--gold))"></div>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&q=80" alt="Wedding reception setup">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Food spread">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Live cooking station">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&q=80" alt="Gourmet dishes">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="Plated cuisine">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1571167530149-c1105da4c2c8?w=600&q=80" alt="Indian sweets spread">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1608835291093-394b0c943a75?w=600&q=80" alt="Outdoor event setup">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <span class="section-label">Happy Clients</span>
+      <h2 class="section-title">What Our <span>Families</span> Say</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Shyam Food Caterers made our wedding day absolutely magical. The food was divine — our guests are still talking about the biryani and the live chaat counter. They handled everything perfectly.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div class="testi-info"><h5>Priya & Rahul Sharma</h5><span>New Delhi</span></div>
+        </div>
+        <div class="testi-event">🎊 Wedding Catering · 450 Guests</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">We hired Shyam Caterers for our annual company party and it was a massive hit. The variety, quality, and punctual setup impressed our entire leadership team. Already booked for next year!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div class="testi-info"><h5>Amit Gupta</h5><span>HR Manager, TechCorp India</span></div>
+        </div>
+        <div class="testi-event">🏢 Corporate Event · 300 Guests</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Outstanding! The sattvic menu for our daughter's Mundan ceremony was prepared with such care and authenticity. Pure, fresh, and absolutely delicious. Highly recommend for religious functions.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div class="testi-info"><h5>Sunita Agarwal</h5><span>Rohtak, Haryana</span></div>
+        </div>
+        <div class="testi-event">🪔 Religious Function · 200 Guests</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <span class="section-label">Transparent Pricing</span>
+      <h2 class="section-title">Packages for <span style="color:var(--gold-l)">Every Budget</span></h2>
+      <div class="divider"></div>
+      <p class="pricing-desc">All prices per plate. Custom packages available — <a href="#contact" style="color:var(--gold-l);font-weight:600;">contact us</a> for a tailored quote.</p>
+    </div>
+    <div class="pricing-grid reveal">
+      <div class="price-card">
+        <div class="price-icon">🍽️</div>
+        <h3 class="price-name">Silver Package</h3>
+        <p class="price-guests">50 – 200 Guests</p>
+        <div class="price-amount"><sub>₹</sub>499<span>/plate</span></div>
+        <div class="price-divider"></div>
+        <div class="price-feature">North Indian Full Buffet (12 items)</div>
+        <div class="price-feature">Welcome Drinks (2 types)</div>
+        <div class="price-feature">Live Roti Counter</div>
+        <div class="price-feature">Raita, Salad & Papad</div>
+        <div class="price-feature">2 Desserts</div>
+        <div class="price-feature">Disposable Cutlery Included</div>
+        <a href="#contact" class="btn btn-outline price-btn" style="border-color:rgba(255,253,248,.4);color:rgba(255,253,248,.9);">Get Started</a>
+      </div>
+      <div class="price-card featured">
+        <div class="featured-ribbon">Popular</div>
+        <div class="price-icon">👑</div>
+        <h3 class="price-name">Gold Package</h3>
+        <p class="price-guests">200 – 500 Guests</p>
+        <div class="price-amount"><sub>₹</sub>750<span>/plate</span></div>
+        <div class="price-divider"></div>
+        <div class="price-feature">Multi-Cuisine Buffet (20+ items)</div>
+        <div class="price-feature">Welcome Mocktail Counter</div>
+        <div class="price-feature">Live Tandoor + Chaat Station</div>
+        <div class="price-feature">Starter Starters (3 varieties)</div>
+        <div class="price-feature">4 Premium Desserts + Kulfi</div>
+        <div class="price-feature">Steel Crockery & Cutlery</div>
+        <div class="price-feature">Decorated Food Counters</div>
+        <div class="price-feature">Dedicated Event Manager</div>
+        <a href="#contact" class="btn btn-primary price-btn">Book Now</a>
+      </div>
+      <div class="price-card">
+        <div class="price-icon">💎</div>
+        <h3 class="price-name">Platinum Package</h3>
+        <p class="price-guests">500+ Guests</p>
+        <div class="price-amount"><sub>₹</sub>1199<span>/plate</span></div>
+        <div class="price-divider"></div>
+        <div class="price-feature">Premium 5-Cuisine Grand Buffet</div>
+        <div class="price-feature">Welcome Drink Station</div>
+        <div class="price-feature">Live Counters (5 types)</div>
+        <div class="price-feature">International Cuisine Section</div>
+        <div class="price-feature">6 Desserts + Chocolate Fountain</div>
+        <div class="price-feature">Fine Dining Crockery Setup</div>
+        <div class="price-feature">Floral Decorated Stalls</div>
+        <div class="price-feature">2 Event Managers + Full Team</div>
+        <a href="#contact" class="btn btn-gold price-btn">Request Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div style="margin-bottom:52px" class="reveal">
+      <span class="section-label">Get in Touch</span>
+      <h2 class="section-title">Plan Your <span>Dream Event</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <h3 class="contact-info" style="font-family:var(--ff-display);font-size:1.6rem;font-weight:700;margin-bottom:12px;">Let's Create Something Delicious Together</h3>
+        <p style="color:var(--ash);margin-bottom:28px;">Reach out for a free consultation and personalised quote. We respond within 2 hours!</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div><h5>Call Us</h5><a href="tel:+919876543210">+91 98765 43210</a><br><a href="tel:+919876543211">+91 98765 43211</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div><h5>Email Us</h5><a href="mailto:info@shyamfoodcaterers.com">info@shyamfoodcaterers.com</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div><h5>Our Office</h5><p>12, Patel Market, Bhiwani,<br>Haryana – 127021, India</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div><h5>Working Hours</h5><p>Mon–Sun: 8:00 AM – 9:00 PM<br>Available 24/7 for event queries</p></div>
+          </div>
+        </div>
+        <a href="https://wa.me/919876543210?text=Hello! I'd like to enquire about catering services." class="whatsapp-btn" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+      <div class="contact-form reveal">
+        <h4 style="font-family:var(--ff-display);font-size:1.3rem;font-weight:700;margin-bottom:24px;">Send an Enquiry</h4>
+        <div class="form-row">
+          <div class="form-group"><label>Your Name *</label><input type="text" placeholder="Ramesh Kumar" required></div>
+          <div class="form-group"><label>Phone Number *</label><input type="tel" placeholder="+91 9876543210" required></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Event Type *</label>
+            <select required>
+              <option value="">Select event type</option>
+              <option>Wedding</option>
+              <option>Corporate Event</option>
+              <option>Birthday Party</option>
+              <option>Religious Function</option>
+              <option>Outdoor Catering</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Expected Guests *</label><input type="number" placeholder="e.g. 200" min="10"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Event Date</label><input type="date"></div>
+          <div class="form-group">
+            <label>Budget Range</label>
+            <select>
+              <option value="">Select range</option>
+              <option>Silver (₹499/plate)</option>
+              <option>Gold (₹750/plate)</option>
+              <option>Platinum (₹1199/plate)</option>
+              <option>Custom Budget</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Message / Special Requirements</label><textarea placeholder="Tell us about your event, dietary requirements, or any special requests..."></textarea></div>
+        <button class="btn btn-primary form-submit" onclick="submitForm(event)">Send Enquiry →</button>
+        <p class="form-note">🔒 Your details are safe with us. We never share your information.</p>
+        <div id="form-success">✅ Thank you! We've received your enquiry and will call you within 2 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-mark" style="margin-bottom:16px">S</div>
+        <p>Shyam Food Caterers has been delivering delicious memories for over 19 years. From intimate family gatherings to grand weddings — every event deserves exceptional food.</p>
+        <div class="footer-social" style="margin-top:20px">
+          <a href="#" class="social-icon" aria-label="Facebook">📘</a>
+          <a href="#" class="social-icon" aria-label="Instagram">📸</a>
+          <a href="#" class="social-icon" aria-label="YouTube">▶️</a>
+          <a href="https://wa.me/919876543210" class="social-icon" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Wedding Catering</a></li>
+          <li><a href="#services">Corporate Events</a></li>
+          <li><a href="#services">Birthday Parties</a></li>
+          <li><a href="#services">Religious Functions</a></li>
+          <li><a href="#services">Outdoor Catering</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="mailto:info@shyamfoodcaterers.com">info@shyamfoodcaterers.com</a></li>
+          <li><a href="#">12, Patel Market, Bhiwani, Haryana</a></li>
+        </ul>
+        <div style="margin-top:20px">
+          <a href="#contact" class="btn btn-primary" style="padding:10px 20px;font-size:.82rem;">Book Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Shyam Food Caterers. All rights reserved.</p>
+      <p style="font-size:.78rem;opacity:.5">Made with ❤️ for great food lovers</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919876543210?text=Hello! I'd like to enquire about catering services." class="float-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  /* NAV SCROLL */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* MOBILE MENU */
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  /* MENU TABS */
+  function switchTab(id) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  /* SCROLL REVEAL */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* FORM SUBMIT */
+  function submitForm(e) {
+    e.preventDefault();
+    const success = document.getElementById('form-success');
+    success.style.display = 'block';
+    success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    setTimeout(() => { success.style.display = 'none'; }, 6000);
+  }
+</script>
+</body>
+</html>
